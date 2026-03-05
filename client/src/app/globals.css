@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f4f7f9;
+  --foreground: #10212f;
+  --card: #ffffff;
+  --muted: #e7eef3;
+  --border: #c7d6e1;
+  --primary: #0f7a72;
+  --secondary: #1f5a7a;
+  --accent: #66d9cc;
+  --success: #1fa971;
+}
+
+.dark {
+  --background: #0a1420;
+  --foreground: #e7f2f8;
+  --card: #102131;
+  --muted: #1a3042;
+  --border: #2f4c63;
+  --primary: #49c5b6;
+  --secondary: #6eb7e3;
+  --accent: #2ea699;
+  --success: #5dd89d;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 5%, rgba(102, 217, 204, 0.18), transparent 36%),
+    radial-gradient(circle at 85% 0%, rgba(31, 90, 122, 0.15), transparent 40%),
+    var(--background);
+  color: var(--foreground);
+}
+
+::selection {
+  background: rgba(73, 197, 182, 0.3);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--card) 80%, transparent);
+  backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--border) 85%, transparent);
+}
+
+
