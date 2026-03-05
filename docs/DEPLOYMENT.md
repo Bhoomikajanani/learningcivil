@@ -34,7 +34,7 @@ This project is deployed as:
    - `REFRESH_TOKEN_SECRET=...`
    - `REFRESH_TOKEN_EXPIRES_IN=7d`
    - `JWT_SECRET=...` (fallback only)
-   - `FRONTEND_URL=https://<your-vercel-domain>`
+   - `FRONTEND_URL=https://<your-vercel-domain>,https://<your-project>-*.vercel.app`
    - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`
    - `CONTACT_RECEIVER`
 5. Deploy and copy API URL:
@@ -62,7 +62,7 @@ This project is deployed as:
 
 Because frontend and backend run on different domains:
 
-- Ensure backend `FRONTEND_URL` is exact frontend domain.
+- Ensure backend `FRONTEND_URL` includes all allowed frontend domains (comma-separated), including your production domain and preview wildcard.
 - Keep `credentials: true` in client requests.
 - For production cookies, backend uses:
   - `secure: true`

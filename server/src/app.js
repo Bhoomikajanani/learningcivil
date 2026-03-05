@@ -20,15 +20,27 @@ import { notFound } from './middleware/notFound.js';
 const app = express();
 app.set('trust proxy', 1);
 
-const allowedOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
+const configuredOrigins = (process.env.FRONTEND_URL || 'http://localhost:3000')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);
 
+const wildcardOrigins = configuredOrigins
+  .filter((origin) => origin.includes('*'))
+  .map((origin) => {
+    const escaped = origin.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\\\*/g, '.*');
+    return new RegExp(`^${escaped}$`);
+  });
+
+const exactOrigins = configuredOrigins.filter((origin) => !origin.includes('*'));
+
+const isOriginAllowed = (origin) =>
+  exactOrigins.includes(origin) || wildcardOrigins.some((pattern) => pattern.test(origin));
+
 app.use(
   cors({
     origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || isOriginAllowed(origin)) {
         callback(null, true);
       } else {
         callback(new Error('CORS policy: origin not allowed'));

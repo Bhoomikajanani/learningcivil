@@ -29,6 +29,15 @@ const refreshAccessToken = async () => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
+    const isNetworkError = !error.response;
+    if (isNetworkError) {
+      const message =
+        process.env.NODE_ENV === 'production'
+          ? 'Unable to reach server. Check NEXT_PUBLIC_API_URL and backend CORS FRONTEND_URL settings.'
+          : `Unable to reach API at ${API_BASE_URL}. Make sure the backend server is running.`;
+      return Promise.reject(new Error(message));
+    }
+
     const status = error.response?.status;
     const originalRequest = (error.config || {}) as AxiosRequestConfig & { _retry?: boolean };
 
