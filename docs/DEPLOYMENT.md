@@ -55,7 +55,7 @@ This project is deployed as:
    - `NEXT_PUBLIC_API_URL=https://<backend-domain>/api`
    - `NEXT_PUBLIC_SITE_URL=https://<your-frontend-domain>`
 4. Build command: `npm run build`
-5. Output: default Next.js output.
+5. Output Directory: leave empty/default for Next.js (do **not** set `public`).
 6. Deploy.
 
 ## 5. Cross-Origin/Cookies Checklist
